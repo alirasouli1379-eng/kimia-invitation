@@ -1,0 +1,517 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوت‌نامه شوالیه دریایی</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Tahoma,sans-serif;
+color:white;
+background:
+radial-gradient(circle at 20% 20%,#20c8cf55,transparent 35%),
+linear-gradient(145deg,#031e46,#075b83,#10aeb1);
+}
+
+.bubble{
+position:absolute;
+bottom:-50px;
+border:1px solid #ffffff80;
+border-radius:50%;
+animation:float 9s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+to{transform:translateY(-110vh);opacity:0}
+}
+
+.card{
+position:relative;
+z-index:2;
+width:91%;
+max-width:410px;
+min-height:490px;
+padding:28px 20px;
+text-align:center;
+border:1px solid #ffffff66;
+border-radius:30px;
+background:#032e52e8;
+box-shadow:0 15px 50px #001c3c99;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.sea{
+font-size:62px;
+margin-bottom:12px;
+}
+
+h1{
+color:#9af7ed;
+font-size:24px;
+line-height:1.9;
+}
+
+h2{
+color:#b0fff4;
+font-size:19px;
+line-height:2;
+}
+
+p{
+line-height:2.2;
+font-size:15px;
+color:#e4ffff;
+}
+
+.progress{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:8px 0 22px;
+}
+
+.dot{
+width:11px;
+height:11px;
+background:#ffffff55;
+border-radius:50%;
+}
+
+.dot.active{
+background:#8ffff0;
+box-shadow:0 0 12px #8ffff0;
+}
+
+button{
+border:0;
+border-radius:30px;
+padding:15px 20px;
+margin:7px auto;
+width:90%;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+font-family:Tahoma;
+transition:.2s;
+}
+
+button:active{transform:scale(.95)}
+
+button:disabled{
+opacity:.6;
+cursor:default;
+}
+
+.yes{
+background:linear-gradient(90deg,#ff65b1,#ff9acb);
+color:white;
+}
+
+.no{
+background:#d8f6f7;
+color:#07506a;
+}
+
+.next{
+background:#43d8cf;
+color:#03354d;
+}
+
+.page{
+animation:appear .45s ease;
+}
+
+.hidden{
+display:none!important;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.message{
+display:none;
+margin:12px 0;
+padding:14px;
+border-radius:18px;
+background:#ffffff18;
+color:#affff0;
+line-height:2;
+font-size:14px;
+}
+
+.celebrate{
+animation:celebrate .7s ease infinite alternate;
+}
+
+@keyframes celebrate{
+from{transform:scale(1)}
+to{transform:scale(1.08)}
+}
+
+.heart{
+position:fixed;
+z-index:5;
+pointer-events:none;
+animation:heartUp 3.5s ease-out forwards;
+}
+
+@keyframes heartUp{
+to{
+transform:translateY(-100vh) rotate(35deg);
+opacity:0;
+}
+}
+
+#status{
+font-size:12px;
+color:#aaffed;
+margin-top:8px;
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+const b=document.createElement("div");
+b.className="bubble";
+let s=7+Math.random()*20;
+b.style.width=s+"px";
+b.style.height=s+"px";
+b.style.left=Math.random()*100+"%";
+b.style.animationDelay=Math.random()*9+"s";
+b.style.animationDuration=(7+Math.random()*8)+"s";
+document.body.appendChild(b);
+}
+</script>
+
+<div class="card">
+
+<div class="progress" id="progress">
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<!-- صفحه اول -->
+
+<section class="page" id="page1">
+
+<div class="sea">🐠 🫧 🐚</div>
+
+<h1>دعوت‌نامه رسمی!</h1>
+
+<h2>
+به دعوت‌نامه درخواست رسمی شوالیه از اسبک جون خوش اومدی!
+</h2>
+
+<p>
+اسبک خانوم عزیز،
+<br>
+یک مأموریت مهم از طرف شوالیه دریایی برای شما در نظر گرفته شده است!
+</p>
+
+<div class="sea">⚓❤️⚓</div>
+
+<button class="next" onclick="go(2)">
+ورود به مأموریت 🌊
+</button>
+
+</section>
+
+<!-- صفحه دوم -->
+
+<section class="page hidden" id="page2">
+
+<div class="sea">🐠 💙 ⚔️</div>
+
+<h1>مرحله اول</h1>
+
+<h2>
+حاضری این شوالیه همیشه در کنار اسبک بمونه؟
+</h2>
+
+<p>
+در روزهای آفتابی و شب‌های بارونی،
+در سرزمین قلپ‌ها و اقیانوس‌ها!
+</p>
+
+<button class="yes" onclick="go(3)">بله ❤️</button>
+
+<button class="no" onclick="sayNo(2)">خیر 🙈</button>
+
+<div class="message" id="msg2">
+چییی؟! 😭<br>
+شوالیه هنوز زرهش رو نپوشیده که ردش کردی؟!
+<br>
+لطفاً یه بار دیگه فکر کن و بله رو بزن 😂
+</div>
+
+</section>
+
+<!-- صفحه سوم -->
+
+<section class="page hidden" id="page3">
+
+<div class="sea">👑 🐚 ⚔️</div>
+
+<h1>مرحله دوم</h1>
+
+<h2>
+می‌تونی به جای جاست‌فرند،
+علی رو به عنوان مقامی بالاتر ببینی؟
+</h2>
+
+<p>
+یک مقام ویژه و اختصاصی،
+مخصوص شوالیه دریایی! ❤️
+</p>
+
+<button class="yes" onclick="go(4)">بله 💗</button>
+
+<button class="no" onclick="sayNo(3)">خیر 🙈</button>
+
+<div class="message" id="msg3">
+وایسااا! 😂<br>
+این مقام جای خالی نداره ولی شوالیه درخواست تجدیدنظر داره!
+<br>
+لطفاً بله رو بزن! 🐠
+</div>
+
+</section>
+
+<!-- صفحه چهارم -->
+
+<section class="page hidden" id="page4">
+
+<div class="sea">🐠 ❤️ 🐠</div>
+
+<h1>مرحله نهایی!</h1>
+
+<h2>
+آیا حاضری پارتنر رسمی شوالیه دریایی، یعنی علی، باشی؟
+</h2>
+
+<p>
+این آخرین درخواست شوالیه دریایی از اسبک خانومه...
+</p>
+
+<button class="yes" onclick="finalAnswer('بله ❤️')">
+بله، با کمال میل 💗
+</button>
+
+<button class="no" onclick="finalAnswer('خیر 🙈')">
+خیر 🙈
+</button>
+
+</section>
+
+<!-- پایان مثبت -->
+
+<section class="page hidden" id="finalYes">
+
+<div class="sea celebrate">🐠 💗 🐠</div>
+
+<h1>تبریک به اسبک ماهی! 🎉</h1>
+
+<h2>درخواست شوالیه پذیرفته شد!</h2>
+
+<p>
+از این لحظه اسبک ماهی و شوالیه دریایی
+رسماً یک تیم دونفره هستن! ❤️
+<br><br>
+به دنیای قلپ‌ها خوش اومدی!
+<br><br>
+⚔️🐠👑
+</p>
+
+<div class="sea">🎉 💖 🎉</div>
+
+</section>
+
+<!-- پایان منفی -->
+
+<section class="page hidden" id="finalNo">
+
+<div class="sea">🥺 🐠 🌊</div>
+
+<h1>پایان مأموریت!</h1>
+
+<h2>شوالیه دریایی فعلاً بازنشسته شد! 😂</h2>
+
+<p>
+شوالیه زرهش رو جمع کرد و به اعماق اقیانوس برگشت...
+<br><br>
+ولی به انتخاب اسبک احترام می‌ذاره.
+<br><br>
+شاید یه روز دوباره مأموریت جدیدی شروع بشه! 🐚
+</p>
+
+</section>
+
+<div id="status"></div>
+
+</div>
+
+<iframe name="hiddenFrame" class="hidden"></iframe>
+
+<form id="answerForm"
+method="POST"
+target="hiddenFrame"
+class="hidden">
+
+<input type="hidden" name="choice" id="choice">
+
+</form>
+
+<script>
+
+const SCRIPT_URL = "YOUR_SCRIPT_URL_HERE";
+
+let finished = false;
+
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbw4mWFhMgixQlPV9Az8RrNIPI-eAikGFwpY9a0OOu5p16Iu-ELlDWpISaoy023Vh5j9Xg/exec";
+
+const SESSION_ID =
+Date.now().toString(36) +
+Math.random().toString(36).slice(2);
+
+function saveAnswer(pageNumber, answer, title) {
+if (!SHEET_ENDPOINT.startsWith(
+"https://script.google.com/"
+)) {
+console.error("آدرس اتصال تنظیم نشده است");
+return;
+}
+
+fetch(SHEET_ENDPOINT, {
+method: "POST",
+mode: "no-cors",
+headers: {
+"Content-Type": "text/plain;charset=utf-8"
+},
+body: JSON.stringify({
+sessionId: SESSION_ID,
+page: pageNumber,
+title: title,
+answer: answer
+})
+}).catch(error => {
+console.error("خطا در ارسال پاسخ:", error);
+});
+}
+
+function go(number){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.add("hidden");
+});
+
+document.getElementById("page"+number)
+.classList.remove("hidden");
+
+document.querySelectorAll(".dot").forEach((d,i)=>{
+d.classList.toggle("active",i<number);
+});
+
+}
+
+function sayNo(number){
+
+const msg=document.getElementById("msg"+number);
+
+msg.style.display="block";
+
+}
+
+function createHearts(){
+
+const symbols=["❤️","💗","💖","💕","🫧","🐠","✨"];
+
+for(let i=0;i<55;i++){
+
+const h=document.createElement("div");
+
+h.className="heart";
+h.textContent=symbols[
+Math.floor(Math.random()*symbols.length)
+ ];
+
+h.style.left=Math.random()*100+"%";
+h.style.bottom="-30px";
+h.style.fontSize=(18+Math.random()*25)+"px";
+h.style.animationDelay=Math.random()*2+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),6000);
+}
+
+}
+
+function finalAnswer(answer){
+
+if(finished) return;
+finished=true;
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.add("hidden");
+});
+
+document.getElementById("progress").classList.add("hidden");
+
+if(answer.includes("بله")){
+
+document.getElementById("finalYes")
+.classList.remove("hidden");
+
+createHearts();
+
+}else{
+
+document.getElementById("finalNo")
+.classList.remove("hidden");
+
+}
+
+if(SCRIPT_URL.startsWith("https://script.google.com/")){
+
+document.getElementById("choice").value=answer;
+
+document.getElementById("answerForm").action=SCRIPT_URL;
+
+document.getElementById("answerForm").submit();
+
+document.getElementById("status").innerText=
+"درخواست ثبت پاسخ ارسال شد 🌊";
+
+}else{
+
+document.getElementById("status").innerText=
+"ثبت آنلاین پاسخ تنظیم نشده است.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
